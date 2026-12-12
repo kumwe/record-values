@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.5'
           extensions: mbstring, tokenizer, xmlwriter, zip
@@ -32,6 +32,11 @@ jobs:
           composer validate --strict
           composer install --prefer-dist --no-interaction
           composer audit --abandoned=fail
+      - name: Set up Node.js for schema validation
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       - name: Install and audit the pinned schema validator
         run: |
           npm ci --prefix tools/schema-validator --ignore-scripts
